@@ -95,7 +95,9 @@ done
 
 if [ "$MODE" = "apply" ]; then
   echo "Done. Log out and back in to fully apply."
-  [ "$fail" -eq 1 ] && echo "Some universalaccess lines were skipped: enable Reduce transparency / Reduce motion / Increase contrast in System Settings > Accessibility > Display."
+  if [ "$fail" -eq 1 ]; then
+    echo "Some universalaccess lines were skipped: enable Reduce transparency / Reduce motion / Increase contrast in System Settings > Accessibility > Display."
+  fi
 else
   echo "Reverted to system defaults. Log out and back in."
 fi
